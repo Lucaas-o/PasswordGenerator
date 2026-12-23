@@ -1,50 +1,53 @@
-# VaultPass — Password Generator & Local Vault
+# Password Generator
 
-A modern, fast, and privacy-first password generator and local browser vault built with vanilla HTML, CSS, and JavaScript. It generates cryptographically secure passwords, evaluates entropy in real time, and lets you organize credentials locally with optional AES-GCM session encryption.
+A privacy-first, client-side password generator built with vanilla HTML, CSS, and JavaScript.
 
 ## Features
 
-- **Cryptographically secure generation** – powered by `crypto.getRandomValues()` with unbiased rejection sampling and Fisher–Yates shuffling.
-- **Customizable rules** – adjustable length (`8–64` characters) and toggles for lowercase, uppercase, numbers, and symbols, guaranteeing at least one character from each selected category.
-- **Real-time strength & entropy analysis** – visual progress indicator with exact bit-entropy calculation (`Weak` / `Medium` / `Strong`).
-- **One-click copy & visibility toggle** – copy generated or saved passwords with toast confirmation, or mask/unmask secrets at any time.
-- **Local password vault** – save, search, reveal, copy, edit, and delete credentials directly in your browser (`localStorage`).
-- **Optional AES-GCM session encryption** – protect stored passwords using Web Crypto (`PBKDF2` + `AES-GCM-256`) with a session passphrase.
-- **Session history** – keeps your last 5 generated passwords during the active session for quick re-copying.
-- **Dark & light themes** – automatically adapts to your OS preference and remembers your manual toggle.
-- **Zero dependencies & 100% client-side** – no frameworks, no build steps, and no external servers.
+- Cryptographically secure password generation with `crypto.getRandomValues()`.
+- Adjustable length from 8 to 64 characters.
+- Lowercase, uppercase, numbers, and symbols; generation is rejected and retried until every selected category is present.
+- Entropy estimate based on the number of valid passwords for the selected character pools.
+- One-click copy with a fallback for LAN HTTP contexts.
+- A volatile history limited to 5 passwords, cleared on reload.
+- Export of only the current password to an unencrypted text file, with optional label.
+- Local Sora and JetBrains Mono fonts and light/dark themes.
 
-## Security & Privacy Notice
+## Limitations
 
-- **100% local execution:** No passwords or metadata are ever transmitted over the network.
-- **Browser storage limitations:** Saving credentials in `localStorage` is convenient for personal or low-risk workflows, even with optional AES-GCM encryption. However, browser storage remains vulnerable if an attacker gains XSS access to the page or physical access to an unlocked device. For critical accounts, always use a dedicated, audited password manager.
+- This project is a generator, not a password vault.
+- It does not persist passwords or provide AES-GCM or other credential encryption.
+- Exported `.txt` files are plaintext and may remain readable if the device or backup is compromised.
+- Session history is volatile and not a secure or persistent store.
+- Clipboard behavior is controlled by the operating system and browser; browser clipboard APIs require compatible contexts.
+- No passwords or metadata are sent to a server by the application.
 
-## Project Structure
+## Run locally
 
-```text
-PasswordGenerator/
-├── index.html
-├── LICENSE
-├── README.md
-└── static/
-    ├── styles.css
-    └── script.js
-```
-
-## Local Usage
-
-Clone and open `index.html` — no build step required:
+Open `index.html` directly or serve the directory with any static server:
 
 ```bash
-git clone https://github.com/Lucaas-o/PasswordGenerator.git
-cd PasswordGenerator
-open index.html
+python -m http.server 8080
 ```
 
-## Live Demo
+Then open `http://localhost:8080`.
 
-[https://lucaas-o.github.io/PasswordGenerator/](https://lucaas-o.github.io/PasswordGenerator/)
+## Tests
+
+Run:
+
+```bash
+node --test
+```
+
+## Fonts
+
+Sora and JetBrains Mono are served locally. Their OFL licenses are included in `licenses/`.
+
+## Live demo
+
+https://lucaas-o.github.io/PasswordGenerator/
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT. See [LICENSE](LICENSE).
