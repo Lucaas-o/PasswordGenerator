@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const numbersCheck = document.getElementById('numbers');
   const symbolsCheck = document.getElementById('symbols');
   const generateButton = document.getElementById('generate-password');
-  const regenButton = document.getElementById('regen-button');
   const emptyOptionsMessage = document.getElementById('empty-options-message');
   const strengthValue = document.getElementById('strength-value');
   const entropyLabel = document.getElementById('entropy-label');
@@ -138,7 +137,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function syncEmptyState() {
     const empty = getSelectedSets().length === 0;
     generateButton.disabled = empty;
-    regenButton.disabled = empty;
     emptyOptionsMessage.hidden = !empty;
     if (empty) {
       currentPassword = '';
@@ -201,7 +199,6 @@ document.addEventListener('DOMContentLoaded', () => {
     box.addEventListener('change', () => generatePassword(true));
   });
   generateButton.addEventListener('click', () => generatePassword(true));
-  regenButton.addEventListener('click', () => generatePassword(true));
   copyButton.addEventListener('click', () => copyToClipboard(currentPassword));
   clearHistoryButton.addEventListener('click', () => {
     generatedHistory = [];

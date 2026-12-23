@@ -412,8 +412,7 @@ button {
   transform: scale(0.98);
 }
 
-.btn-primary:disabled,
-.btn-regen:disabled {
+.btn-primary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
@@ -438,31 +437,6 @@ button {
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
-}
-
-.btn-regen {
-  display: inline-grid;
-  place-items: center;
-  width: 46px;
-  flex-shrink: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
-  color: var(--text-muted);
-  transition:
-    color var(--speed) var(--ease),
-    border-color var(--speed) var(--ease);
-}
-
-.btn-regen:hover {
-  color: var(--primary);
-  border-color: var(--primary);
-}
-.btn-regen:active svg {
-  transform: rotate(180deg);
-}
-.btn-regen svg {
-  transition: transform 0.4s var(--ease);
 }
 
 .generate-row {
